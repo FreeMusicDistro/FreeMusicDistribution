@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -30,12 +31,16 @@ const Index = () => {
             Get your music on Spotify, Apple Music, YouTube, and 100+ platforms with our free, unlimited distribution service.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Button size="lg" className="text-lg px-8 py-6">
-              Start Distributing <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
-            <Button size="lg" variant="outline" className="text-lg px-8 py-6">
-              <Play className="mr-2 h-5 w-5" /> See How It Works
-            </Button>
+            <Link to="/signup">
+              <Button size="lg" className="text-lg px-8 py-6">
+                Get Started <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
+            <Link to="/login">
+              <Button size="lg" variant="outline" className="text-lg px-8 py-6">
+                <Play className="mr-2 h-5 w-5" /> Login
+              </Button>
+            </Link>
           </div>
         </div>
       </div>
@@ -203,7 +208,9 @@ const Index = () => {
                     <span>Standard support</span>
                   </li>
                 </ul>
-                <Button className="w-full">Get Started</Button>
+                <Link to="/signup">
+                  <Button className="w-full">Get Started</Button>
+                </Link>
               </CardContent>
             </Card>
 
@@ -242,7 +249,9 @@ const Index = () => {
                     <span>Priority support</span>
                   </li>
                 </ul>
-                <Button className="w-full">Choose Pro</Button>
+                <Link to="/signup">
+                  <Button className="w-full">Choose Pro</Button>
+                </Link>
               </CardContent>
             </Card>
 
@@ -293,12 +302,16 @@ const Index = () => {
             Join thousands of artists who trust MusicDistro for their music distribution needs.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Button size="lg" variant="secondary" className="text-lg px-8 py-6">
-              Create Free Account
-            </Button>
-            <Button size="lg" variant="outline" className="text-lg px-8 py-6 bg-white/10 hover:bg-white/20 border-white">
-              <Play className="mr-2 h-5 w-5" /> Watch Demo
-            </Button>
+            <Link to="/signup">
+              <Button size="lg" variant="secondary" className="text-lg px-8 py-6">
+                Create Free Account
+              </Button>
+            </Link>
+            <Link to="/login">
+              <Button size="lg" variant="outline" className="text-lg px-8 py-6 bg-white/10 hover:bg-white/20 border-white">
+                <Play className="mr-2 h-5 w-5" /> Login
+              </Button>
+            </Link>
           </div>
         </div>
       </div>
