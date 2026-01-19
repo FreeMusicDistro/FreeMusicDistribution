@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { createUserWithEmailAndPassword } from "firebase/auth";
-import { auth } from "@/lib/firebase";
+import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -12,10 +11,11 @@ import { useToast } from "@/hooks/use-toast";
 import { showError, showSuccess } from "@/utils/toast";
 
 const SignupForm = () => {
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [loading, setLoading] = useState(false);
+  const { signup, loading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -32,17 +32,16 @@ const SignupForm = () => {
       return;
     }
 
-    setLoading(true);
-
     try {
-      await createUserWithEmailAndPassword(auth, email, password);
-      showSuccess("Account created successfully!");
-      navigate("/dashboard");
-    } catch (error: any) {
-      console.error("Signup error:", error);
-      showError(error.message || "Failed to create account");
-    } finally {
-      setLoading(false);
+      const success = await signup(email, password, name);
+      if (success) {
+        showSuccess("Account created successfully!");
+        navigate("/dashboard");
+      } else {
+        showError("Failed to create account. Please try again.");
+      }
+    } catch (error) {
+      showError("Signup failed. Please try again.");
     }
   };
 
@@ -56,6 +55,17 @@ const SignupForm = () => {
       </CardHeader>
       <form onSubmit={handleSubmit}>
         <CardContent className="space-y-4">
+          <div className="space-y-2">
+            <Label htmlFor="name">Full Name</Label>
+            <Input
+              id="name"
+              type="text"
+              placeholder="Your full name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
+            />
+          </div>
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
             <Input

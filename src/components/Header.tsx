@@ -2,8 +2,6 @@
 
 import React from "react";
 import { useAuth } from "@/context/AuthContext";
-import { signOut } from "firebase/auth";
-import { auth } from "@/lib/firebase";
 import { Button } from "@/components/ui/button";
 import { LogOut, User } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -11,18 +9,14 @@ import { useToast } from "@/hooks/use-toast";
 import { showSuccess } from "@/utils/toast";
 
 const Header = () => {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  const handleLogout = async () => {
-    try {
-      await signOut(auth);
-      showSuccess("You have been logged out");
-      navigate("/login");
-    } catch (error) {
-      console.error("Logout error:", error);
-    }
+  const handleLogout = () => {
+    logout();
+    showSuccess("You have been logged out");
+    navigate("/login");
   };
 
   return (
@@ -38,7 +32,7 @@ const Header = () => {
         <div className="flex items-center space-x-4">
           {user && (
             <div className="flex items-center space-x-2">
-              <span className="text-sm font-medium">{user.email}</span>
+              <span className="text-sm font-medium">Welcome, {user.name}</span>
               <Button 
                 variant="outline" 
                 size="sm" 
