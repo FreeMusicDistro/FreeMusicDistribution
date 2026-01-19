@@ -4,10 +4,6 @@ import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Separator } from "@/components/ui/separator";
 import { 
   Upload, 
   Music, 
@@ -194,26 +190,6 @@ const Dashboard = () => {
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="title">Release Title</Label>
-                    <Input id="title" placeholder="Enter release title" />
-                  </div>
-                  
-                  <div className="space-y-2">
-                    <Label htmlFor="artist">Artist Name</Label>
-                    <Input id="artist" placeholder="Enter artist name" />
-                  </div>
-                  
-                  <div className="space-y-2">
-                    <Label htmlFor="genre">Genre</Label>
-                    <Input id="genre" placeholder="Select genre" />
-                  </div>
-                  
-                  <div className="space-y-2">
-                    <Label htmlFor="description">Description</Label>
-                    <Textarea id="description" placeholder="Describe your release" />
-                  </div>
-                  
                   <div className="border-2 border-dashed rounded-lg p-6 text-center cursor-pointer">
                     <Upload className="mx-auto h-8 w-8 text-gray-400" />
                     <p className="mt-2 text-sm text-gray-600">
@@ -245,10 +221,6 @@ const Dashboard = () => {
                       <Badge variant="secondary">Connected</Badge>
                     </div>
                   ))}
-                  <Separator />
-                  <Button variant="ghost" className="w-full">
-                    Connect More Platforms
-                  </Button>
                 </div>
               </CardContent>
             </Card>
